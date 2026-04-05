@@ -1,0 +1,289 @@
+/* =============================================
+   RESET — removes browser's ugly default styles
+   ============================================= */
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* makes sizing math easier */
+  }
+  
+  /* =============================================
+     BASE PAGE STYLES
+     ============================================= */
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: #0d0d0d;  /* very dark background */
+    color: #e2e2e2;              /* light grey text */
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  
+  /* =============================================
+     HEADER — the top bar
+     ============================================= */
+  header {
+    background-color: #111111;
+    border-bottom: 1px solid #222;
+    padding: 20px 40px;
+    position: sticky;    /* sticks to top when you scroll */
+    top: 0;
+    z-index: 100;
+  }
+  
+  /* makes header content sit side by side */
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #a78bfa;  /* purple */
+  }
+  
+  .subtitle {
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 3px;
+  }
+  
+  /* The "Support this tool ₹49" button in header */
+  .support-btn {
+    background: linear-gradient(135deg, #f97316, #ef4444);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  
+  .support-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+  
+  /* =============================================
+     MAIN LAYOUT — two columns
+     ============================================= */
+  main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 40px;
+    display: grid;
+    /* two equal columns side by side */
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start; /* columns start at top */
+  }
+  
+  /* =============================================
+     LEFT PANEL — the form
+     ============================================= */
+  .form-panel {
+    background: #161616;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    padding: 28px;
+  }
+  
+  .form-panel h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #a78bfa;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.8rem;
+  }
+  
+  /* Each question block */
+  .form-group {
+    margin-bottom: 16px;
+  }
+  
+  /* The question text above each input */
+  label {
+    display: block;
+    font-size: 0.8rem;
+    color: #999;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  
+  /* Input boxes and text areas */
+  input, textarea {
+    width: 100%;
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    color: #e2e2e2;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    resize: vertical;  /* textarea can be dragged bigger vertically */
+  }
+  
+  /* When you click into an input, it glows purple */
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+  }
+  
+  /* Placeholder text color */
+  ::placeholder {
+    color: #444;
+  }
+  
+  /* The big "Generate" button */
+  #generateBtn {
+    width: 100%;
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.02em;
+  }
+  
+  #generateBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+  }
+  
+  #generateBtn:active {
+    transform: translateY(0);
+  }
+  
+  /* The global support button below generate */
+  .coffee-global {
+    display: block;
+    text-align: center;
+    background: transparent;
+    border: 1px solid #333;
+    color: #888;
+    padding: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  
+  .coffee-global:hover {
+    border-color: #555;
+    color: #ccc;
+  }
+  
+  /* =============================================
+     RIGHT PANEL — the output
+     ============================================= */
+  .output-panel {
+    background: #161616;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    /* this makes it stick as you scroll the form */
+    position: sticky;
+    top: 90px;
+    overflow: hidden;
+  }
+  
+  /* Header of output panel */
+  .output-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #222;
+    background: #111;
+  }
+  
+  .output-header h2 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #a78bfa;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  /* The copy button */
+  .copy-btn {
+    background: #222;
+    border: 1px solid #333;
+    color: #aaa;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+  
+  .copy-btn:hover {
+    background: #2a2a2a;
+    color: white;
+    border-color: #555;
+  }
+  
+  /* The big box where README appears */
+  .output-box {
+    padding: 24px;
+    font-family: 'Courier New', 'Fira Code', monospace;
+    font-size: 0.82rem;
+    color: #86efac; /* soft green — like a terminal */
+    line-height: 1.7;
+    white-space: pre-wrap;  /* wraps long lines */
+    word-break: break-word;
+    max-height: 80vh;       /* scroll if too long */
+    overflow-y: auto;
+    min-height: 400px;
+  }
+  
+  /* Custom scrollbar inside output box */
+  .output-box::-webkit-scrollbar { width: 6px; }
+  .output-box::-webkit-scrollbar-track { background: #111; }
+  .output-box::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+  
+  /* =============================================
+     FOOTER
+     ============================================= */
+  footer {
+    text-align: center;
+    padding: 30px 40px;
+    color: #555;
+    font-size: 0.8rem;
+    border-top: 1px solid #1a1a1a;
+    margin-top: 40px;
+  }
+  
+  footer a {
+    color: #f97316;
+    text-decoration: none;
+  }
+  
+  footer a:hover {
+    text-decoration: underline;
+  }
+  
+  /* =============================================
+     MOBILE — stacks columns vertically on phones
+     ============================================= */
+  @media (max-width: 768px) {
+    header { padding: 16px 20px; }
+    main { padding: 0 16px; grid-template-columns: 1fr; }
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .output-panel { position: static; }
+  }

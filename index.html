@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- This is the tab title people see in their browser -->
+  <title>Free README Generator — GitHub README Builder</title>
+
+  <!-- This connects our CSS file so the page looks good -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== TOP BANNER ===== -->
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>⚡ README Generator</h1>
+        <p class="subtitle">Fill in your details. Get a perfect GitHub README instantly. Free forever.</p>
+      </div>
+      <!-- This is your MONEY BUTTON — Indian buyers see this -->
+      <a class="support-btn" href="https://rzp.io/rzp/XR7e4Lg5" target="_blank">
+        ☕ Support this tool ₹49
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT — two columns side by side ===== -->
+  <main>
+
+    <!-- LEFT COLUMN: The form where developer fills in their project -->
+    <section class="form-panel">
+      <h2>Your Project Details</h2>
+
+      <!-- Each "form-group" is one question + its input box -->
+      <div class="form-group">
+        <label for="projectName">Project Name</label>
+        <input id="projectName" type="text" placeholder="e.g. TaskFlow Pro" />
+      </div>
+
+      <div class="form-group">
+        <label for="description">What does it do? (1 sentence)</label>
+        <input id="description" type="text" placeholder="e.g. A task manager built with React and Node.js" />
+      </div>
+
+      <div class="form-group">
+        <label for="techStack">Tech Stack (comma separated)</label>
+        <input id="techStack" type="text" placeholder="e.g. React, Node.js, MongoDB, Tailwind" />
+      </div>
+
+      <div class="form-group">
+        <label for="features">Key Features (one per line)</label>
+        <textarea id="features" rows="4" placeholder="User authentication&#10;Real-time notifications&#10;Dark mode support"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="installation">How to install and run it</label>
+        <textarea id="installation" rows="3" placeholder="npm install&#10;npm start"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="liveUrl">Live Demo URL (optional)</label>
+        <input id="liveUrl" type="text" placeholder="e.g. https://taskflow.vercel.app" />
+      </div>
+
+      <div class="form-group">
+        <label for="author">Your GitHub Username</label>
+        <input id="author" type="text" placeholder="e.g. rahulkumar" />
+      </div>
+
+      <!-- THE MAIN BUTTON — clicking this creates the README -->
+      <button id="generateBtn">✨ Generate My README</button>
+
+      <!-- Second money button for global buyers -->
+      <a class="coffee-global" href="https://dashlube.gumroad.com/l/jdffzd" target="_blank">
+        🌍 Support from outside India ($2)
+      </a>
+    </section>
+
+    <!-- RIGHT COLUMN: Where the generated README appears -->
+    <section class="output-panel">
+      <div class="output-header">
+        <h2>Your README</h2>
+        <div class="output-actions">
+          <!-- Clicking this copies the README to clipboard -->
+          <button id="copyBtn" class="copy-btn">📋 Copy</button>
+        </div>
+      </div>
+
+      <!-- The README text appears inside this box -->
+      <pre id="output" class="output-box">
+Your README will appear here after you click Generate...
+
+Fill in the form on the left and click the button below!</pre>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>Built with care for developers · Free forever ·
+      <a href="YOUR_INSTAMOJO_LINK_HERE" target="_blank">Support this tool</a>
+    </p>
+  </footer>
+
+  <!-- This connects our JavaScript file — always at the bottom -->
+  <script src="script.js"></script>
+</body>
+</html>
